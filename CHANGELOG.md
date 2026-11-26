@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.9.0 — 2026-11-26
+
+- **Web application QA agents** (new): `qa-web-executor` runs a manual round on a website in the QA member's own
+  Chrome (Claude in Chrome) on staging, preprod or production, judges every step, and records each result in the
+  named Execute.io run with `sync_results` (case title checked, as in 2.8.4). Skill `qa-web-round`.
+- **Web automation** (new): `qa-web-automation-engineer` turns verified web cases into Playwright scripts in the
+  project's test repository, pytest with executeio-pytest or Node `@playwright/test` (whichever the repository uses),
+  after a standard-practice selection and a confirmed validation point per case. Sign-in is a separate, optional
+  prerequisite case (username + password or mobile number + OTP, values from Execute.io variables, never in code).
+  Never commits, pushes or syncs without the member's yes. Skill `qa-web-automate`.
+- Execute.io Master Agent routing for both (Workspace Connector with `qa-master.md` of 2026-11-26): web rounds and
+  web automation can be assigned from Execute.io's Google Chat.
+
 ## 2.8.4 — 2026-11-07
 
 - **Results always go to the right case** (qa-browserstack-round, qa-manual-executor): every `sync_results` entry
