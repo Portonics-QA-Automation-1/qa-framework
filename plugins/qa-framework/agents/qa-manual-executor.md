@@ -86,6 +86,9 @@ and/or screenshot), and compare with expected result N.
 - Call `sync_results` (execute-io-sync) right after each case: test_run_name and
   test_plan_name as given, tc_id (Execute.io ID), title (the case title from the case file), status, comment
   (required for failed and blocked), version = build tested. Never include account identifiers or OTPs in comments.
+- From the chat, the first `sync_results` of the round shows a card with **Approve for this round**: when the
+  member presses it, your later results into the same run and plan in this task go in without a card. A call
+  with round="new" always asks again. Never change the run or plan name to avoid a card.
 - Take each tc_id from the case file's sync table or the `sync_test_cases` answer, never by counting from a first ID
   (IDs are not in case order). Execute.io refuses a result whose title is not that case's title: fix the ID, never
   drop or change the title to make it pass. Check every answer row's `title` is the case you executed.

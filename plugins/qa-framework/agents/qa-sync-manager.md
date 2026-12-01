@@ -64,7 +64,17 @@ descriptions.
    and that the QA member approved.
 9. **Results** go only to an existing run the QA member named; comments are required for
    failed/blocked.
-10. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
+10. **One call per sheet, one card (Approve all / Each item).** Send everything of one kind
+    that the QA member approved (a sheet of cases, all flows of a feature, all plans, all
+    results of a batch) in ONE call with the whole list: `sync_test_cases`, `sync_milestones`,
+    `sync_test_plans`, `sync_test_runs`, `ensure_structure`, `sync_results` and, for flows,
+    `sync_maestro_flows` (many flows; `sync_maestro_flow` is for a single flow). Never split a
+    list into one call per item yourself. From the chat the member gets one card listing every
+    item, with **Approve all** (the whole list is synced), **Each item** and Reject. If the call
+    is refused with "approve each item on its own", send the same items again unchanged, one
+    item per call, in the same order: each shows its own card. Only `sync_maestro_flows` takes
+    at most 100 flows per call; split a bigger set into as few calls as possible.
+11. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
     markdown and an `Execute.io IDs` sheet in the xlsx) without adding a 13th column.
 
 ## Verification

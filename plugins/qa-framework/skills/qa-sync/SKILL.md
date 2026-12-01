@@ -17,6 +17,9 @@ Argument: `$ARGUMENTS` — what to sync.
 1. Identify the artifacts and the target project (from the workspace `CLAUDE.md`).
 2. If anything new would be created (suite, folder, milestone, plan, run), list the exact
    names and wait for the QA member's explicit approval.
-3. Launch the `qa-framework:qa-sync-manager` subagent with the approved names and artifacts.
+3. Launch the `qa-framework:qa-sync-manager` subagent with the approved names and artifacts. It sends
+   each kind of artifact as one list in one call (flows with `sync_maestro_flows`), so from the chat the
+   QA member answers one card per sync: **Approve all** syncs the whole list, **Each item** gives one
+   card per item.
 4. Present its verification (IDs, mismatches, skipped items). Never report a sync as done
    without that verification.

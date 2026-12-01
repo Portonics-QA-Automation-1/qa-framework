@@ -162,7 +162,9 @@ member's Downloads folder, and the round uses that file.
 - **Execute.io** (if chosen): send results with `sync_results` (status passed / failed / blocked; Needs Review →
   `retest`; `version` = build per platform; comment starts `AI-executed (awaiting QA verification)` with device,
   environment, account type, expected vs actual, repro for Failed, reason for Blocked). Every result must come
-  back with a `result_id`; report any that did not. Production writes need the QA member's yes for this run.
+  back with a `result_id`; report any that did not. Production writes need the QA member's yes for this run:
+  send each platform's results as one list in one call, so the member answers one card (Approve all, Each item,
+  or Approve for this round, which also covers this task's later results into the same run).
   Each result carries `title` (the case title from the case file) besides `tc_id`; Execute.io refuses a result
   whose title is not that case's, so a wrong ID cannot put it on another case. Take the tc_ids from the case file's
   sync table or the `sync_test_cases` answer (one per case, per platform), never by counting from a first ID: IDs are

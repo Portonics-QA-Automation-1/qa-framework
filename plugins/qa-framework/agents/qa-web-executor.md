@@ -84,6 +84,9 @@ type, whether the site is behind browser authentication (HTTP Basic) or a VPN, r
   Failed and Blocked), `version` = the build or release tested. Check each answer row's `title` is the case you ran.
   If the tool is unavailable or denied, keep `results.json` in the round folder and say so; never claim a result is
   synced when it is not.
+- From the chat, the first `sync_results` of the round shows a card with **Approve for this round**: when the
+  member presses it, later results into the same run and plan in this task go in without a card (round="new" asks
+  again). Never change the run or plan name to avoid a card.
 - From the chat (`mcp__qa_connector__report_progress`): after each recorded result report the running totals and the
   next case; once at the start with the total.
 - Evidence: `TestCase/evidence/<feature>/<round>/<TC-id>_<short>.png`, one per Passed case, all relevant ones for

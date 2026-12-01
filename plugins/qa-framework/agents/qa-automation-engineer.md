@@ -213,7 +213,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/reference/agent-protocol.md`. In short:
 4. **A flow is a DRAFT until the QA member approves it.** Running it green on a real build
    moves the Status to "passed on <build>, awaiting QA review" — not to approved.
 5. **Never sync.** Do not call any Execute.io / TestForge tool (`execute-io-sync`
-   `ensure_structure`, `sync_test_cases`, `sync_maestro_flow`, or similar). Syncing is a
+   `ensure_structure`, `sync_test_cases`, `sync_maestro_flow(s)`, or similar). Syncing is a
    separate, explicitly requested step done by the main session after QA approval.
 6. **Do not edit test cases, specs, plans or contracts.** Report suggested test-case
    changes instead.

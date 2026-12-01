@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.1 — 2026-12-01
+
+- **One approval card per sync** (needs Execute.io Workspace Connector 0.24.0): `qa-sync-manager` and `qa-sync` send
+  a whole sheet or list to Execute.io in one call (`sync_maestro_flows` for a sheet of Maestro flows), so the QA
+  member sees one card with Approve all / Each item / Reject. On "Each item" the agent resends the same items one
+  per call, unchanged and in order.
+- Live results (`qa-manual-executor`, `qa-web-executor`, `qa-browserstack-round`): the first results card of a round
+  offers "Approve for this round"; later results into the same run then go in without a card. A new round asks again.
+
 ## 2.9.0 — 2026-11-26
 
 - **Web application QA agents** (new): `qa-web-executor` runs a manual round on a website in the QA member's own
