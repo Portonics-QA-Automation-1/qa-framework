@@ -102,6 +102,26 @@ and/or screenshot), and compare with expected result N.
 - At the end write `TestCase/evidence/<feature>/<round>/SUMMARY.md`: counts, a table
   (TC ID | case | status | one-line reason) and "Main findings for BA/dev".
 
+## Flow capture (only when the brief says `Flow capture: yes`)
+
+The QA member approved that every case you **pass** also leaves its Maestro flow, so the round is not repeated later
+to write and validate flows (agent-protocol §4e). No `Flow capture:` line or `no` means none of this.
+
+- Run each step with Maestro commands (one-command throwaway flows, `maestro hierarchy`, the workspace's shared
+  login/pop-up/navigation steps) and keep a step log of only the commands that worked, in order, with the screen
+  text or id each relied on. Do not log dead ends, retries or exploration.
+- Case judged **Passed**: write `maestro/features/<feature>/<TC-id>_<short-title>.yaml` from the log, following the
+  workspace's flow rules (`maestro/README.md`: `appId: ${APP_ID}` header, shared helpers, `# N.` step comments, start
+  from Home, end on Home, no app restart, pop-ups only through the shared guard) and end it with a labelled
+  assertion quoting the expected result. First line: `# captured during manual round <run> on <build>, <date>:
+  executed once, passed`.
+- **Not Passed**: no flow. Never guess a flow for a case you did not pass.
+- Never write a number, OTP, PIN or password: use the variable names and the OTP marker. A money-moving case stops
+  at the final confirm unless the conventions say otherwise. A manual-only action in the case (OTP typed by a
+  person, Back Office, second device): the flow stops there; list the case "partly captured".
+- Do not re-run the flow to validate it, do not sync it, and never edit an existing flow or `maestro/common/`. Add a
+  "Flow capture" table (case | flow file | steps | note) to SUMMARY.md and list the flows in your result.
+
 ## iOS (manual by the QA member)
 
 Produce a checklist per iOS case (steps, data, expected result, evidence to capture). When
@@ -146,5 +166,6 @@ Follow `${CLAUDE_PLUGIN_ROOT}/reference/agent-protocol.md`. In short:
 - One device per executor; don't touch a device another session is using.
 - Never create/rename suites, folders, milestones, plans or runs; never sync test cases or
   flows; never file defects (hand Failed cases to `/qa-framework:qa-triage`).
-- Never edit test-case, requirement or `maestro/` files; throwaway flows go in your scratchpad.
+- Never edit test-case, requirement or `maestro/` files; throwaway flows go in your scratchpad. The one exception:
+  with `Flow capture: yes` you create new flow files under `maestro/features/<feature>/` for cases you passed.
 - Never print or write secret values.

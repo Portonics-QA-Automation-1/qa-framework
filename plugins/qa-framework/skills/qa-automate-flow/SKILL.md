@@ -7,6 +7,9 @@ description: Write Maestro flows for approved test cases in the workspace's maes
 > Blocked/Failed, a yes before any external write, the QA verification gate, CONTEXT.md updated at the end.
 > A QA member's direct instruction overrides this skill's workflow rules (never the hard rules).
 
+0. **Captured flows are done.** A case whose manual round ran with flow capture (agent-protocol 4e) already has a
+   flow with the first-line comment `# captured during manual round`: do not rewrite or re-validate it. Write flows
+   only for the cases without one; failed captured flows are fixed from the Execute.io failure text, not rewritten.
 1. **Resolve the test cases.** Find the feature's test-case file (`TestCase/<feature>-test-cases.md`
    or `specs/<feature>/qa/test-cases.md`). If the argument names TC ids, automate only those.
    If no test-case file exists, ask the QA member to paste the steps and expected results.

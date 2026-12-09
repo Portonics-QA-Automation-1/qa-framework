@@ -59,12 +59,22 @@ descriptions.
    passwords, keys or tokens in any field or flow. Flows are
    bundled with credentials empty (values come from Execute.io environment variables or the
    run-time prompt). If a payload contains a secret, stop.
-8. **Flows**: upload the bundled file exactly. Use the tool's `file_path` argument when it
+8. **Read what exists first (Execute.io 2026-12-09).** Call `get_project_context` before any sync: each suite lists its
+   `folders` and, for an automation suite, its `cases` (`tc_id`, `source_ref`, `folder`, `title`, `flows` = platforms
+   that already have a validated flow). Use it to (a) skip every case whose `source_ref` is already there, and every
+   flow whose case already has that platform in `flows`, never sending a source_ref twice; (b) use only folder names
+   that exist or that the QA member approved; (c) copy `type`, `priority` and `platform` from the cases already in
+   the suite so new twins match (an automated twin is type `functional`, not "Mobile Scenario": that is a template,
+   set by `is_automation: true`). `cases_truncated` true means the list is cut: ask before assuming a case is missing.
+   Report "skipped, already synced: N" in the result.
+9. **Flows**: upload the bundled file exactly. Use the tool's `file_path` argument when it
    exists; otherwise send the file contents unchanged. Only flows that passed on a real build
-   and that the QA member approved.
-9. **Results** go only to an existing run the QA member named; comments are required for
+   and that the QA member approved, or flows captured in a manual round (protocol 4e), or flows the QA member
+   explicitly asked to sync as written to be run and corrected from Execute.io (their instruction wins; say in the
+   result that those were not run on a device first).
+10. **Results** go only to an existing run the QA member named; comments are required for
    failed/blocked.
-10. **One call per sheet, one card (Approve all / Each item).** Send everything of one kind
+11. **One call per sheet, one card (Approve all / Each item).** Send everything of one kind
     that the QA member approved (a sheet of cases, all flows of a feature, all plans, all
     results of a batch) in ONE call with the whole list: `sync_test_cases`, `sync_milestones`,
     `sync_test_plans`, `sync_test_runs`, `ensure_structure`, `sync_results` and, for flows,
@@ -74,7 +84,7 @@ descriptions.
     is refused with "approve each item on its own", send the same items again unchanged, one
     item per call, in the same order: each shows its own card. Only `sync_maestro_flows` takes
     at most 100 flows per call; split a bigger set into as few calls as possible.
-11. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
+12. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
     markdown and an `Execute.io IDs` sheet in the xlsx) without adding a 13th column.
 
 ## Verification

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.10.0 — 2026-12-09
+
+- **Flow capture during the manual round** (new, `qa-manual-executor`, `qa-execute`, `qa-retest`, protocol §4e): before
+  a manual round on an Android emulator or local device the QA member is asked (an approval card from the chat)
+  whether every case that passes should also leave its Maestro flow. With yes, the executor runs each step as Maestro
+  commands, and a case judged Passed writes its flow from the commands that just ran (variables only, start and end on
+  Home, labelled assertion, first line `# captured during manual round …`). No separate "write the flows" task and no
+  validation run on the emulator: the Execute.io run after the sync is the validation, and only failed flows are
+  looked at again. Failed, Blocked and Needs Review cases get no flow.
+- **Sync reads what exists** (`qa-sync-manager`; needs Execute.io 2026-12-09): `get_project_context` now lists each suite's folders and, for automation suites, its cases with `source_ref` and which already have a flow, so a sync skips what is synced, uses existing folders and copies type/priority from the suite (the "Mobile Scenario" type mistake). Flows synced as written at the member's explicit request are allowed.
+- `qa-automate-flow` skips cases that already have a captured flow (§8b: captured flows go straight to the sync approval).
+- Needs Execute.io Workspace Connector 0.25.3 (Master Agent asks the question and passes `Flow capture:` in the brief).
+
 ## 2.9.1 — 2026-12-01
 
 - **One approval card per sync** (needs Execute.io Workspace Connector 0.24.0): `qa-sync-manager` and `qa-sync` send

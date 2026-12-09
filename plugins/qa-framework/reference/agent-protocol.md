@@ -77,6 +77,9 @@ what is not already in the task or the conversation; ask them together in one me
 8. **Recording** (section 4d): none, the full session, or each case (all clips or failed only). **Always asked**
    before a round on a target that can be recorded, even when every other question is answered, unless the
    request or brief already says it (a `Recording: …` line, including `Recording: none`).
+9. **Flow capture** (section 4e): yes or no. **Always asked** before a manual round on an Android emulator or a
+   local Android device (where Maestro runs), unless the request or brief already says it (a `Flow capture: …`
+   line, including `Flow capture: no`). From the chat it is an approval card.
 
 Login per target:
 - **BrowserStack App Live**:
@@ -237,6 +240,44 @@ the chat: a Retry / Cancel card), and the round goes on without recording only i
    `qa-file-bug` is marked `keep --case <id>` so cleaning never deletes it.
 8. **Maestro**: flows run on the emulator by an agent are recorded the same way (`android`) when the member asked.
 
+## 4e. Flow capture: the manual round writes the Maestro flows (only when the QA member approves)
+
+Without this, one feature is tested three times: a manual round, then a separate task that writes the Maestro
+flows, then a run that validates them on the device. With **flow capture** the manual round does the first two in
+one pass: every case that **Passed** leaves its Maestro flow behind, built from the commands that just ran.
+
+**Asking.** It is preflight question 9. From the chat the Master Agent shows an approval card before dispatching
+(`mcp__qa_connector__request_approval`): "Capture a Maestro flow for every case that passes in this round?" with
+the details below; Approve = `Flow capture: yes`, Reject = `Flow capture: no`, and the answer goes into the brief.
+In Claude Desktop ask in the conversation. Never decide for the QA member; no answer means no capture. A message
+during the round (section 4c) turns it on or off from the next case.
+
+**What the executor does** (`qa-manual-executor`, brief says `Flow capture: yes`):
+1. It performs each step with Maestro commands (a one-command throwaway flow, `maestro hierarchy`, or the
+   workspace's shared steps for login, pop-ups and navigation) and keeps a step log of the commands that worked, in
+   order, each with the screen text or id it relied on. Dead ends, retries and exploration are not logged.
+2. When the case is judged **Passed**, it writes the flow from the log, in the workspace's `maestro/` framework
+   (header with `appId: ${APP_ID}`, the shared login/guard helpers where the workspace has them, `# N.` step comments,
+   start from Home and end on Home, no app restart, no `point:` taps unless the conventions allow them) and ends it
+   with a labelled assertion that quotes the case's expected result. It sits at
+   `maestro/features/<feature>/<TC-id>_<short-title>.yaml` and begins with a comment:
+   `# captured during manual round <run> on <build>, <date>: executed once, passed`.
+3. **Not Passed** (Failed, Blocked, Needs Review, Not tested): no flow; nothing is written to guess one.
+4. Numbers, OTPs, PINs and passwords are never written: use the project's variable names (`${MSISDN}`, `${OTP}`),
+   and the OTP marker for a person to type. A case that spends or moves money stops its flow at the final
+   confirm unless the workspace's conventions say otherwise.
+5. It adds a "Flow capture" table to SUMMARY.md: case | flow file | steps | note, and lists the flows in its result.
+
+**What it does not do:** it does not re-run the flow to validate it (the commands just ran in that order from the
+case's starting state, and the Execute.io run that follows is the validation), does not sync, and does not edit
+an existing flow or anything under `maestro/common/`. If a case needed a manual-only action (a person typed an OTP,
+a Back Office step, a second device), the flow is written up to that point and the case is listed "partly captured".
+
+**After the round.** The QA member reviews the table, then asks the agent to sync the flows (`/qa-sync`, one card
+with Approve all / Approve for this task) and runs them from Execute.io. Only the flows that fail there are looked
+at again (the Execute.io failure text first), then corrected and synced; flows that passed are never re-validated.
+A flow captured this way counts as written and executed once for section 8b: it skips steps 2 to 4 there.
+
 ## 5. Missing data during a test: ask before Blocked or Failed
 
 When a case needs something not available right now (a postpaid or other account logged in, Back Office
@@ -358,6 +399,9 @@ Who starts automation:
   items once ("not stable yet: …; flows for these cases may need rework after the fixes") and does not wait for a
   second confirmation. Flows for cases still failed by a bug assert the expected (correct) behaviour and are marked
   "expected to fail until <defect> is fixed"; they are never written to match the bug.
+
+Flows captured during a manual round (section 4e) are already written and executed once: they skip steps 2 to 4
+below and go straight to the sync approval.
 
 Steps:
 1. When the feature becomes stable, the agent asks (through the Master Agent): "<feature> is stable. Shall I write

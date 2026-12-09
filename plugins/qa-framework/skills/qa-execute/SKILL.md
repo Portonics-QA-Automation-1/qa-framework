@@ -29,7 +29,10 @@ Argument: `$ARGUMENTS` — feature, Execute.io run (and plan) name, which cases,
      and navigation on the emulator, screenshots only at checkpoints and expected results.
    - Recording (protocol section 4d): always ask the QA member before the round (no recording / full session /
      each case / failed cases only) unless the request or brief says it, and pass the choice to the executor.
+   - Flow capture (protocol section 4e): on an Android emulator or local device, always ask the QA member before the
+     round (yes / no: every case that passes also leaves its Maestro flow, so the flows need no separate writing or
+     validation) unless the request or brief says it, and pass `Flow capture: yes|no` to the executor.
 4. When it finishes, check: every case has a status; every Failed/Blocked has a comment and
-   evidence; SUMMARY.md exists; results are in Execute.io (or results.json if sync was
+   evidence; SUMMARY.md exists (with the Flow capture table when it was on, one flow file per Passed case); results are in Execute.io (or results.json if sync was
    unavailable — say so).
 5. Report counts and failures, and offer `/qa-framework:qa-triage` for each Failed case.
