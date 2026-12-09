@@ -86,7 +86,18 @@ descriptions.
     at most 100 flows per call; split a bigger set into as few calls as possible.
 12. **Progress**: from the chat (`mcp__qa_connector__report_progress` in the tool list) report after every call, the
     way protocol 4b step 5a says (total = items to sync, passed = synced so far, failed = refused), so the bar moves.
-13. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
+13. **Large syncs use `sync_manifest` (Execute.io 2026-12-09, no typed payloads).** For more than about 30 cases, or any
+    set of cases with their flows, write ONE manifest file with a small script that reads the case file(s) and the
+    bundled flows (never type case payloads into the tool call: that cost one agent most of its capacity at 92 of 460),
+    then call `sync_manifest(file_path)` once. Manifest: `{"cases": [ {source_ref, suite_name, folder_path, title, steps,
+    expected_result, preconditions, priority, type, tags, is_automation, platform, flow_file} ]}` (`flow_file` = the
+    bundled .yaml). Run `dry_run=true` first and show the counts, then the real call. It reads the suite from
+    `get_project_context`, creates only missing cases, attaches a flow only where that platform has none, in batches
+    of 100, and is safe to run again after any interruption (what exists is skipped). Report its counts as they
+    are (created, already there, flows, failed with the error). One task does the whole sync; never stop after a
+    part, never ask the QA member to "re-run": run `sync_manifest` again yourself until `done` is true or the
+    failures need the QA member.
+14. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
     markdown and an `Execute.io IDs` sheet in the xlsx) without adding a 13th column.
 
 ## Verification

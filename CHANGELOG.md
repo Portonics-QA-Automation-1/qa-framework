@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.2 — 2026-12-09
+
+- **Large syncs without typing payloads** (`qa-sync-manager`; needs Execute.io Workspace Connector 0.25.4, which also refreshes the MCP server on the member's computer by itself): one manifest file and one `sync_manifest` call create the missing cases and attach their flows in batches of 100, skip what already exists and can be run again after any interruption. The 460-case sync stopped at 92 because the agent typed every payload.
+
 ## 2.10.1 — 2026-12-09
 
 - **Progress bar for long jobs** (protocol 4b step 5a, `qa-sync-manager`): a sync of many cases or flows reports its running totals to the chat after every call, so the bar no longer stays empty.
