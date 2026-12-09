@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.1 — 2026-12-09
+
+- **Progress bar for long jobs** (protocol 4b step 5a, `qa-sync-manager`): a sync of many cases or flows reports its running totals to the chat after every call, so the bar no longer stays empty.
+
 ## 2.10.0 — 2026-12-09
 
 - **Flow capture during the manual round** (new, `qa-manual-executor`, `qa-execute`, `qa-retest`, protocol §4e): before

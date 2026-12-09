@@ -172,6 +172,10 @@ reported once at the start and never again, so the chat showed 3 passed while 42
 3. `current` is a case id and short title only: never an MSISDN, OTP, PIN or other value.
 4. A failed call does not stop the round. `stop: true` in the reply means the QA member stopped the task: stop at
    once and report what was done.
+5a. **Long jobs that are not a round report the same way** (2026-12-09: the bar of a 460-flow sync stayed empty for the
+   whole task): a sync of many cases or flows, writing or fixing many flows, a long check. `total` = the items,
+   `passed` = items done, `failed` = items refused or failed, `current` = "Flows 93-184 of 460" or the batch now
+   running. Report once at the start and after every batch or call, with running totals.
 5. A "Progress reminder" after a tool result (Workspace Connector 0.17.4+, when the last report is 5 minutes old)
    means the counts in the chat are stale: report the running totals at once, then go on.
 

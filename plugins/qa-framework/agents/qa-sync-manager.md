@@ -84,7 +84,9 @@ descriptions.
     is refused with "approve each item on its own", send the same items again unchanged, one
     item per call, in the same order: each shows its own card. Only `sync_maestro_flows` takes
     at most 100 flows per call; split a bigger set into as few calls as possible.
-12. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
+12. **Progress**: from the chat (`mcp__qa_connector__report_progress` in the tool list) report after every call, the
+    way protocol 4b step 5a says (total = items to sync, passed = synced so far, failed = refused), so the bar moves.
+13. **Write back** Execute.io IDs into the workspace (an ID mapping section in the test-case
     markdown and an `Execute.io IDs` sheet in the xlsx) without adding a 13th column.
 
 ## Verification
